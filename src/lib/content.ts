@@ -44,28 +44,6 @@ export const hero = {
   burst: "Say hello",
 };
 
-/** Words in the lime band under the hero. */
-export const band = ["Logos", "Identity systems", "Guidelines", "Motion", "Lettering", "Social"];
-
-/**
- * Two marquee rows, four images each. They scroll in opposite directions
- * and repeat endlessly, so four images are enough.
- */
-export const marquee = {
-  rowOne: [
-    { src: "/images/hero/row-1/01.png", alt: "Brand work preview 1" },
-    { src: "/images/hero/row-1/02.png", alt: "Brand work preview 2" },
-    { src: "/images/hero/row-1/03.png", alt: "Brand work preview 3" },
-    { src: "/images/hero/row-1/04.png", alt: "Brand work preview 4" },
-  ],
-  rowTwo: [
-    { src: "/images/hero/row-2/01.png", alt: "Brand work preview 5" },
-    { src: "/images/hero/row-2/02.png", alt: "Brand work preview 6" },
-    { src: "/images/hero/row-2/03.png", alt: "Brand work preview 7" },
-    { src: "/images/hero/row-2/04.png", alt: "Brand work preview 8" },
-  ],
-};
-
 type Img = { src: string; alt: string };
 
 export type CaseStudy = {
@@ -99,6 +77,23 @@ export type CaseStudy = {
   closing: string[];
 };
 
+/**
+ * One item in a Behance-style scroll. Boards are exported at 1920px wide.
+ * Videos play by themselves, silently, when they scroll into view.
+ */
+export type Frame =
+  | { type: "image"; src: string; alt: string; width: number; height: number }
+  | { type: "video"; src: string; poster: string; alt: string; width: number; height: number };
+
+export type Showcase = {
+  /** Page colour behind the boards, so the gaps between them never flash white. */
+  background: string;
+  /** Two or three short paragraphs above the boards. */
+  intro: string[];
+  scope: string[];
+  frames: Frame[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -125,167 +120,157 @@ export type Project = {
   behanceUrl?: string;
   /** Image shown when this project's page is shared. JPG or PNG, 1200x630. */
   shareImage?: string;
-  /** Full on-site case study. See the Arbex project for a complete example. */
+  /** Full on-site case study with written sections (the older layout). */
   study?: CaseStudy;
+  /** Behance-style case study: a short intro, then the boards and videos in one scroll. */
+  showcase?: Showcase;
+  /** Small tag on the card and page, for example "Concept" or "Own project". */
+  label?: string;
 };
 
-// TODO: replace each project below with a real one. Keep the slug short, it becomes the URL.
+// Only projects with a page on this site are listed. Older work lives on Behance.
 export const projects: Project[] = [
   {
-    slug: "kinto",
-    behanceUrl: "https://www.behance.net/gallery/244793535/Kinto-Brand-Identity-and-UIUX-Case-Study",
-    title: "Kinto",
-    year: "2025",
-    summary: "Brand identity and app design for a money app built on trust between people.",
-    tags: ["Brand identity", "UI/UX design", "Logo design"],
-    role: "Brand and UI designer",
-    cover: "/images/projects/kinto/cover.webp",
-    overview: [
-      "TODO: Two or three sentences on who the client is and what they do.",
-      "TODO: What they asked you to deliver and what the brief looked like at the start.",
-    ],
-    challenge: "TODO: The real problem. What was not working about how the brand looked or felt?",
-    approach:
-      "TODO: How you thought it through. Research, references, sketches, the idea you landed on and why.",
-    outcome: "TODO: What changed after launch. Numbers if you have them, quotes if you do not.",
-    gallery: [],
-  },
-  {
-    slug: "arbex",
-    behanceUrl: "https://www.behance.net/gallery/253375111/Arbex-Brand-Identity-Strategy",
-    title: "Arbex",
+    slug: "kola",
+    title: "Kola",
+    label: "Own project",
     year: "2026",
-    summary: "Brand strategy and identity for a cross-border payments platform serving individuals and businesses across Africa.",
-    tags: ["Brand identity", "Brand strategy", "Logo design"],
-    role: "Brand designer",
-    cover: "/images/projects/arbex/cover.webp",
-    shareImage: "/images/projects/arbex/share.jpg",
-    // The four fields below are the short fallback. The page uses `study` instead.
-    overview: ["Arbex is a cross-border payments platform for individuals and businesses across Africa."],
-    challenge: "The financial system treated Africa as an afterthought.",
-    approach: "A confident voice, a mark built on movement, and illustration that shows the route.",
-    outcome: "One identity system that stays consistent from an app icon to a billboard.",
+    summary: "Naming, identity and launch campaign for a creative community with Nigerian roots.",
+    tags: ["Naming", "Brand identity", "Campaign", "Motion"],
+    role: "Founder and brand designer",
+    cover: "/images/projects/kola/01-cover.webp",
+    shareImage: "/images/projects/kola/share.jpg",
+    overview: [],
+    challenge: "",
+    approach: "",
+    outcome: "",
     gallery: [],
-    study: {
-      sector: "Fintech, cross-border payments",
-      deliverables: ["Brand strategy", "Logo", "Colour and type", "Brand voice", "Illustration style", "Applications"],
-      theme: { dark: "#1E2D3D", main: "#36B989", pop: "#F5A621" },
-      brief: [
-        "Arbex is a cross-border payments platform for individuals and businesses across Africa. It lets people send, receive, exchange and grow money without the friction, fees and limits they have been told to accept.",
-        "The scope was the full identity: positioning and brand voice first, then the logo, colour, typography, illustration and the applications that carry them.",
+    showcase: {
+      background: "#f7f4ee",
+      intro: [
+        "Kola is a global creative community with Nigerian roots, for designers, writers, filmmakers, musicians and photographers who make things and want people to make them with.",
+        "The name comes from the kola nut, broken open and shared when guests arrive across West Africa. The identity runs on one idea: the huddle is us, the full stop is you. Six people leaning in form the symbol, and every line the brand writes ends on the full stop.",
       ],
-      statement: "The money was always here. The infrastructure to move it freely never was.",
-      problem: [
-        "For too long, the financial system treated Africa as an afterthought: slower transfers, higher fees and less access for the people who need it most.",
-        "Visually, the category falls back on two defaults: the formality of a traditional bank, or the interchangeable look of a global fintech app. Arbex needed to earn trust without feeling distant, and to feel rooted in Africa without looking small.",
-      ],
-      decisions: [
-        {
-          title: "A confident voice",
-          body: "The positioning starts from a simple fact: the money was always here. The brand voice follows from it. Lines are short and declarative, such as \"Money without borders\" and \"The distance was never the problem\".",
-        },
-        {
-          title: "A mark built on movement",
-          body: "The symbol joins a paper plane and an arrow inside a shape that leans forward, so it reads as sending and as progress at once. Navy gives the palette weight, green leads, and orange adds warmth.",
-        },
-        {
-          title: "Illustration that shows the route",
-          body: "Transfers are shown as journeys between real places, Lagos to London, with landmarks and currency symbols. Portrait photography keeps the people sending and receiving at the centre.",
-        },
-      ],
-      logo: { src: "/images/projects/arbex/logo.webp", alt: "The Arbex logo: the green symbol beside the Arbex wordmark" },
-      mark: {
-        idea: "A paper plane and an arrow, joined into one symbol.",
-        parts: [
-          {
-            icon: "plane",
-            name: "Paper plane",
-            meaning: "Sending. Something leaves one person and reaches another, across any border.",
-          },
-          {
-            icon: "arrow",
-            name: "Arrow",
-            meaning: "Progress. Forward movement, for the money and for the people it reaches.",
-          },
-        ],
-        symbol: { src: "/images/projects/arbex/symbol.svg", alt: "The Arbex symbol on its own" },
-        result: "The plane sits inside the arrow, and the whole shape leans in the direction of travel. One symbol carries both ideas: money that crosses borders, and progress for the people on either side of it.",
-        uses: "It stands alone as the app icon and repeats as a pattern across merchandise and print.",
-      },
-      colors: [
-        { name: "Deep navy", hex: "#1E2D3D", role: "Base" },
-        { name: "Arbex green", hex: "#36B989", role: "Primary" },
-        { name: "Warm orange", hex: "#F5A621", role: "Accent" },
-      ],
-      typeface: {
-        name: "Syne",
-        note: "Syne combines bold geometric forms with distinctive character, giving the brand a modern, confident personality. It stays clean and legible across digital interfaces while reinforcing trust and professionalism.",
-        image: { src: "/images/projects/arbex/typeface.webp", alt: "The Syne typeface set large in Arbex green" },
-      },
-      gallery: [
-        { src: "/images/projects/arbex/tote-app-icon.webp", alt: "Arbex tote bag with a repeating logo pattern, and the app icon on a phone", layout: "full" },
-        { src: "/images/projects/arbex/notifications.webp", alt: "Two Arbex cards showing 'Transfer completed' and 'Wallet funded' notifications", layout: "half" },
-        { src: "/images/projects/arbex/stationery.webp", alt: "Arbex notebook reading 'Do more with your money', with a pen and a badge", layout: "half" },
-        { src: "/images/projects/arbex/lagos-to-london.webp", alt: "Illustration of a Lagos bridge and Big Ben with the line 'Lagos to London. Money without borders.'", layout: "full" },
-        { src: "/images/projects/arbex/rollup-banner.webp", alt: "Arbex roll-up banner in an exhibition hall: 'Fast payments. Zero stress.'", layout: "half" },
-        { src: "/images/projects/arbex/flags.webp", alt: "Three Arbex flags in orange, green and navy against the sky", layout: "half" },
-        { src: "/images/projects/arbex/send-money-anywhere.webp", alt: "Portraits and currency badges on a ribbon with the line 'Send money anywhere. The distance was never the problem.'", layout: "full" },
-        { src: "/images/projects/arbex/merch-billboard.webp", alt: "Arbex sweatshirts and a rooftop billboard reading 'Send money home from anywhere.'", layout: "half" },
-        { src: "/images/projects/arbex/portraits.webp", alt: "Four smiling portraits in scalloped frames in the Arbex colours", layout: "half" },
-        { src: "/images/projects/arbex/event-screen.webp", alt: "Arbex on a conference stage screen: 'Africa moves fast. Her money should too.'", layout: "full" },
-      ],
-      closing: [
-        "One mark, three colours, one typeface and one voice.",
-        "The identity stays consistent across every touchpoint it was designed for: the app icon, product notifications, stationery, merchandise, event screens and outdoor advertising.",
+      scope: ["Naming", "Brand strategy", "Visual identity", "Voice", "Launch campaign", "Merch", "Social", "Motion"],
+      frames: [
+      { type: "image", src: "/images/projects/kola/01-cover.webp", alt: "The kola. logo and a huddle of young creatives on the side of a building", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/kola/02-title.webp", alt: "Kola title board", width: 1920, height: 1509 },
+      { type: "image", src: "/images/projects/kola/03-overview.webp", alt: "Project overview: what Kola is and who it is for", width: 1920, height: 1125 },
+      { type: "image", src: "/images/projects/kola/04-problem.webp", alt: "The problem: making things alone", width: 1920, height: 1371 },
+      { type: "image", src: "/images/projects/kola/05-solution.webp", alt: "The answer: a community to make things with", width: 1920, height: 1618 },
+      { type: "image", src: "/images/projects/kola/06-name.webp", alt: "Where the name comes from: the kola nut, shared when guests arrive", width: 1920, height: 1714 },
+      { type: "image", src: "/images/projects/kola/07-idea.webp", alt: "The idea: the huddle is us, the full stop is you", width: 1920, height: 1714 },
+      { type: "image", src: "/images/projects/kola/08-values.webp", alt: "Brand values", width: 1920, height: 2085 },
+      { type: "image", src: "/images/projects/kola/09-logo.webp", alt: "The kola. logo", width: 1920, height: 1234 },
+      { type: "image", src: "/images/projects/kola/10-construction.webp", alt: "How the huddle symbol is built", width: 1920, height: 1371 },
+      { type: "image", src: "/images/projects/kola/11-logo-suite.webp", alt: "The logo suite: symbol, wordmark and lockups", width: 1920, height: 1755 },
+      { type: "video", src: "/images/projects/kola/12-motion-logo-sting.mp4", poster: "/images/projects/kola/12-motion-logo-sting-poster.webp", alt: "Animated logo sting", width: 1400, height: 788 },
+      { type: "image", src: "/images/projects/kola/13-colour.webp", alt: "Colour palette", width: 1920, height: 1536 },
+      { type: "image", src: "/images/projects/kola/14-type.webp", alt: "Typography", width: 1920, height: 1371 },
+      { type: "image", src: "/images/projects/kola/15-programmes.webp", alt: "Programmes and sub-brands", width: 1920, height: 2331 },
+      { type: "image", src: "/images/projects/kola/16-voice.webp", alt: "Tone of voice", width: 1920, height: 1673 },
+      { type: "image", src: "/images/projects/kola/17-halftone.webp", alt: "The halftone texture", width: 1920, height: 1371 },
+      { type: "image", src: "/images/projects/kola/18-patterns.webp", alt: "Pattern system", width: 1920, height: 1783 },
+      { type: "video", src: "/images/projects/kola/19-motion-gathering.mp4", poster: "/images/projects/kola/19-motion-gathering-poster.webp", alt: "Animation of the huddle gathering", width: 1400, height: 788 },
+      { type: "image", src: "/images/projects/kola/20-photography.webp", alt: "Photography direction", width: 1920, height: 1577 },
+      { type: "image", src: "/images/projects/kola/21-campaign.webp", alt: "Launch campaign", width: 1920, height: 768 },
+      { type: "image", src: "/images/projects/kola/22-billboard-make-things.webp", alt: "Billboard: make things", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/kola/23-card-grid.webp", alt: "Campaign cards in a grid", width: 1920, height: 1111 },
+      { type: "image", src: "/images/projects/kola/24-billboard-good-ideas.webp", alt: "Billboard: good ideas, good company", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/kola/25-site-hoarding.webp", alt: "Site hoarding", width: 1920, height: 828 },
+      { type: "image", src: "/images/projects/kola/26-billboards.webp", alt: "A set of campaign billboards", width: 1920, height: 1600 },
+      { type: "image", src: "/images/projects/kola/27-poster-wall.webp", alt: "Posters pasted on a wall", width: 1920, height: 1280 },
+      { type: "video", src: "/images/projects/kola/28-posters-motion.mp4", poster: "/images/projects/kola/28-posters-motion-poster.webp", alt: "Animated campaign posters", width: 1400, height: 1044 },
+      { type: "video", src: "/images/projects/kola/29-street-motion.mp4", poster: "/images/projects/kola/29-street-motion-poster.webp", alt: "Animated street poster", width: 1400, height: 1072 },
+      { type: "image", src: "/images/projects/kola/30-the-big-break.webp", alt: "The Big Break programme", width: 1920, height: 1437 },
+      { type: "image", src: "/images/projects/kola/31-merch.webp", alt: "Merch range", width: 1920, height: 631 },
+      { type: "image", src: "/images/projects/kola/32-tee.webp", alt: "Kola t-shirt", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/kola/33-hoodie.webp", alt: "Kola hoodie", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/kola/34-tote-sweat.webp", alt: "Tote bag and sweatshirt", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/kola/35-pattern-tote.webp", alt: "Patterned tote bag", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/kola/36-prints.webp", alt: "Printed matter", width: 1920, height: 1157 },
+      { type: "image", src: "/images/projects/kola/37-stickers.webp", alt: "Sticker sheet", width: 1920, height: 743 },
+      { type: "image", src: "/images/projects/kola/38-business-cards.webp", alt: "Business cards", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/kola/39-stationery.webp", alt: "Stationery", width: 1920, height: 1390 },
+      { type: "image", src: "/images/projects/kola/40-social.webp", alt: "Social media posts", width: 1920, height: 2307 },
+      { type: "image", src: "/images/projects/kola/41-series.webp", alt: "Social post series", width: 1920, height: 1808 },
+      { type: "image", src: "/images/projects/kola/42-stories.webp", alt: "Instagram stories", width: 1920, height: 830 },
+      { type: "image", src: "/images/projects/kola/43-outro.webp", alt: "Closing board", width: 1920, height: 1440 },
       ],
     },
   },
   {
-    slug: "hexaguard",
-    behanceUrl: "https://www.behance.net/gallery/244036029/HexaGuard-Logo-Brand-Identity-System",
-    title: "HexaGuard",
-    year: "2025",
-    summary: "Logo and brand identity system for a cybersecurity company that protects devices, files and networks.",
-    tags: ["Logo design", "Brand identity"],
+    slug: "nike-art-gallery",
+    title: "Níkẹ́ Art Gallery",
+    label: "Concept",
+    year: "2026",
+    summary: "An independent identity study for Níkẹ́ Art Gallery in Lagos, built on one word: colour.",
+    tags: ["Brand identity", "Logo design", "Pattern system", "Motion"],
     role: "Brand designer",
-    cover: "/images/projects/hexaguard/cover.webp",
-    overview: ["TODO: Client and context.", "TODO: The scope of the work."],
-    challenge: "TODO: The problem.",
-    approach: "TODO: The process.",
-    outcome: "TODO: The result.",
+    cover: "/images/projects/nike-art-gallery/01_cover.webp",
+    shareImage: "/images/projects/nike-art-gallery/share.jpg",
+    overview: [],
+    challenge: "",
+    approach: "",
+    outcome: "",
     gallery: [],
+    showcase: {
+      background: "#f3ece0",
+      intro: [
+        "Níkẹ́ Art Gallery is a four-floor gallery in Lagos, full of colour, cloth, sculpture and the people who make them. This is an independent study written from my own brief. It is not commissioned by or affiliated with the gallery.",
+        "The logo lets the letters of Níkẹ́ overlap like colours meeting, and a patchwork of fabric and sculpture forms carries the rest of the system, from posters and signage to billboards and social.",
+      ],
+      scope: ["Research", "Logo", "Colour and type", "Pattern system", "Exhibition identities", "Print and signage", "Outdoor", "Motion"],
+      frames: [
+      { type: "image", src: "/images/projects/nike-art-gallery/01_cover.webp", alt: "Níkẹ́ Art Gallery: cover", width: 1920, height: 1350 },
+      { type: "image", src: "/images/projects/nike-art-gallery/02_overview.webp", alt: "Níkẹ́ Art Gallery: overview", width: 1920, height: 1300 },
+      { type: "image", src: "/images/projects/nike-art-gallery/03_context_opener.webp", alt: "Níkẹ́ Art Gallery: context opener", width: 1920, height: 1080 },
+      { type: "image", src: "/images/projects/nike-art-gallery/04_context.webp", alt: "Níkẹ́ Art Gallery: context", width: 1920, height: 1500 },
+      { type: "image", src: "/images/projects/nike-art-gallery/05_founder.webp", alt: "Níkẹ́ Art Gallery: founder", width: 1920, height: 1300 },
+      { type: "image", src: "/images/projects/nike-art-gallery/06_challenge.webp", alt: "Níkẹ́ Art Gallery: challenge", width: 1920, height: 1160 },
+      { type: "image", src: "/images/projects/nike-art-gallery/07_audit.webp", alt: "Níkẹ́ Art Gallery: audit", width: 1920, height: 1637 },
+      { type: "image", src: "/images/projects/nike-art-gallery/08_research.webp", alt: "Níkẹ́ Art Gallery: research", width: 1920, height: 1820 },
+      { type: "image", src: "/images/projects/nike-art-gallery/09_insight.webp", alt: "Níkẹ́ Art Gallery: insight", width: 1920, height: 1000 },
+      { type: "image", src: "/images/projects/nike-art-gallery/10_concept.webp", alt: "Níkẹ́ Art Gallery: concept", width: 1920, height: 1220 },
+      { type: "image", src: "/images/projects/nike-art-gallery/11_logo_reveal.webp", alt: "Níkẹ́ Art Gallery: logo reveal", width: 1920, height: 1200 },
+      { type: "image", src: "/images/projects/nike-art-gallery/12_name.webp", alt: "Níkẹ́ Art Gallery: name", width: 1920, height: 1250 },
+      { type: "image", src: "/images/projects/nike-art-gallery/13_construction.webp", alt: "Níkẹ́ Art Gallery: construction", width: 1920, height: 1580 },
+      { type: "image", src: "/images/projects/nike-art-gallery/14_versions.webp", alt: "Níkẹ́ Art Gallery: versions", width: 1920, height: 1700 },
+      { type: "image", src: "/images/projects/nike-art-gallery/15_rules.webp", alt: "Níkẹ́ Art Gallery: rules", width: 1920, height: 1730 },
+      { type: "image", src: "/images/projects/nike-art-gallery/16_typography.webp", alt: "Níkẹ́ Art Gallery: typography", width: 1920, height: 1900 },
+      { type: "image", src: "/images/projects/nike-art-gallery/17_colour.webp", alt: "Níkẹ́ Art Gallery: colour", width: 1920, height: 1560 },
+      { type: "image", src: "/images/projects/nike-art-gallery/18_pattern_opener.webp", alt: "Níkẹ́ Art Gallery: pattern opener", width: 1920, height: 1200 },
+      { type: "image", src: "/images/projects/nike-art-gallery/19_pattern_parts.webp", alt: "Níkẹ́ Art Gallery: pattern parts", width: 1920, height: 1450 },
+      { type: "image", src: "/images/projects/nike-art-gallery/20_forms.webp", alt: "Níkẹ́ Art Gallery: forms", width: 1920, height: 1780 },
+      { type: "image", src: "/images/projects/nike-art-gallery/21_pattern_rules.webp", alt: "Níkẹ́ Art Gallery: pattern rules", width: 1920, height: 1260 },
+      { type: "image", src: "/images/projects/nike-art-gallery/22_pattern_motion.webp", alt: "Níkẹ́ Art Gallery: pattern motion", width: 1920, height: 860 },
+      { type: "video", src: "/images/projects/nike-art-gallery/m2-pattern-changing.mp4", poster: "/images/projects/nike-art-gallery/m2-pattern-changing-poster.webp", alt: "Patchwork pattern changing in place", width: 1920, height: 1080 },
+      { type: "image", src: "/images/projects/nike-art-gallery/23_system.webp", alt: "Níkẹ́ Art Gallery: system", width: 1920, height: 1700 },
+      { type: "image", src: "/images/projects/nike-art-gallery/23b_programme.webp", alt: "Níkẹ́ Art Gallery: programme", width: 1920, height: 3568 },
+      { type: "image", src: "/images/projects/nike-art-gallery/24_system_motion.webp", alt: "Níkẹ́ Art Gallery: system motion", width: 1920, height: 900 },
+      { type: "video", src: "/images/projects/nike-art-gallery/m3-exhibition-identities.mp4", poster: "/images/projects/nike-art-gallery/m3-exhibition-identities-poster.webp", alt: "Exhibition identities changing in place", width: 1080, height: 1350 },
+      { type: "image", src: "/images/projects/nike-art-gallery/25_posters.webp", alt: "Níkẹ́ Art Gallery: posters", width: 1920, height: 1780 },
+      { type: "image", src: "/images/projects/nike-art-gallery/26_poster_wall.webp", alt: "Níkẹ́ Art Gallery: poster wall", width: 1920, height: 1440 },
+      { type: "image", src: "/images/projects/nike-art-gallery/27_applications_opener.webp", alt: "Níkẹ́ Art Gallery: applications opener", width: 1920, height: 1000 },
+      { type: "image", src: "/images/projects/nike-art-gallery/28_catalogue.webp", alt: "Níkẹ́ Art Gallery: catalogue", width: 1920, height: 2370 },
+      { type: "image", src: "/images/projects/nike-art-gallery/29_print_set.webp", alt: "Níkẹ́ Art Gallery: print set", width: 1920, height: 1668 },
+      { type: "image", src: "/images/projects/nike-art-gallery/30_stationery.webp", alt: "Níkẹ́ Art Gallery: stationery", width: 1920, height: 1177 },
+      { type: "image", src: "/images/projects/nike-art-gallery/31_tote.webp", alt: "Níkẹ́ Art Gallery: tote", width: 1920, height: 1280 },
+      { type: "image", src: "/images/projects/nike-art-gallery/32_merch.webp", alt: "Níkẹ́ Art Gallery: merch", width: 1920, height: 900 },
+      { type: "image", src: "/images/projects/nike-art-gallery/33_facade.webp", alt: "Níkẹ́ Art Gallery: facade", width: 1920, height: 1500 },
+      { type: "image", src: "/images/projects/nike-art-gallery/34_wayfinding.webp", alt: "Níkẹ́ Art Gallery: wayfinding", width: 1920, height: 1960 },
+      { type: "image", src: "/images/projects/nike-art-gallery/35_walls.webp", alt: "Níkẹ́ Art Gallery: walls", width: 1920, height: 2000 },
+      { type: "image", src: "/images/projects/nike-art-gallery/37_billboards.webp", alt: "Níkẹ́ Art Gallery: billboards", width: 1920, height: 2303 },
+      { type: "image", src: "/images/projects/nike-art-gallery/38_billboard_abuja.webp", alt: "Níkẹ́ Art Gallery: billboard abuja", width: 1920, height: 1280 },
+      { type: "image", src: "/images/projects/nike-art-gallery/39_billboard_street.webp", alt: "Níkẹ́ Art Gallery: billboard street", width: 1920, height: 1590 },
+      { type: "image", src: "/images/projects/nike-art-gallery/40_social_phones.webp", alt: "Níkẹ́ Art Gallery: social phones", width: 1920, height: 1500 },
+      { type: "image", src: "/images/projects/nike-art-gallery/41_social_grid.webp", alt: "Níkẹ́ Art Gallery: social grid", width: 1920, height: 1240 },
+      { type: "image", src: "/images/projects/nike-art-gallery/43_logo_motion.webp", alt: "Níkẹ́ Art Gallery: logo motion", width: 1920, height: 1560 },
+      { type: "video", src: "/images/projects/nike-art-gallery/m1-logo-build.mp4", poster: "/images/projects/nike-art-gallery/m1-logo-build-poster.webp", alt: "The Níkẹ́ logo building up, colour by colour", width: 1920, height: 1080 },
+      { type: "image", src: "/images/projects/nike-art-gallery/44_close.webp", alt: "Níkẹ́ Art Gallery: close", width: 1920, height: 1350 },
+      ],
+    },
   },
-  {
-    slug: "sunvolt",
-    behanceUrl: "https://www.behance.net/gallery/248640731/Strategic-Social-Media-Ads-for-SUNVOLT",
-    title: "SunVolt",
-    year: "2025",
-    summary: "Social media ad designs for a solar energy brand.",
-    tags: ["Social media design", "Advertising"],
-    role: "Designer",
-    cover: "/images/projects/sunvolt/cover.webp",
-    overview: ["TODO: Client and context.", "TODO: The scope of the work."],
-    challenge: "TODO: The problem.",
-    approach: "TODO: The process.",
-    outcome: "TODO: The result.",
-    gallery: [],
-  },
-  {
-    slug: "swiftnest",
-    behanceUrl: "https://www.behance.net/gallery/249895745/Creative-Social-Media-Designs-for-SwiftNest",
-    title: "SwiftNest",
-    year: "2024",
-    summary: "Social media designs for a same-day delivery company.",
-    tags: ["Social media design"],
-    role: "Designer",
-    cover: "/images/projects/swiftnest/cover.webp",
-    overview: ["TODO: What you redesigned and why.", "TODO: What you wanted to learn from it."],
-    challenge: "TODO: The problem.",
-    approach: "TODO: The process.",
-    outcome: "TODO: The result.",
-    gallery: [],
-  },
- 
 ];
 
 export const services = [
@@ -353,9 +338,9 @@ export const history = [
     body: "I led the development of the company's logo and complete brand identity, creating a consistent visual language across brand touchpoints. I also produce ongoing social media graphics and collaborate with the core team to translate business objectives into clear, purposeful visual communications.",
   },
   {
-    role: "Graphic designer",
+    role: "Graphic designer (freelance)",
     org: "Gatehouse 28",
-    period: "2024 - 2025",
+    period: "Jul - Nov 2025",
     body: "I designed book covers from concept to final artwork, balancing client briefs with the visual conventions of each genre. I also developed social media graphics to support digital campaigns and managed multiple design requests while meeting agreed deadlines.",
   },
 ];
@@ -425,9 +410,16 @@ export const about = {
   ],
 };
 
+/**
+ * Display type is set in Imbue, which has the combining accents but not the
+ * precomposed "ẹ". Splitting letters from their marks keeps names like Níkẹ́
+ * in the display face with every tone mark in place.
+ */
+export const displayName = (s: string) => s.normalize("NFD");
+
 /** True when the project has its own page on this site. */
 export function isOnSite(p: Project) {
-  return Boolean(p.study) || !p.behanceUrl;
+  return Boolean(p.study || p.showcase) || !p.behanceUrl;
 }
 
 /** Where a project card should link to. */

@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { band, hero, marquee, site } from "@/lib/content";
-import { ImageMarquee } from "./Marquee";
+import { hero, site } from "@/lib/content";
 import { ParallaxStage } from "./ParallaxStage";
 import { Burst, CutEdge } from "./Shapes";
 
@@ -44,26 +43,6 @@ function InstagramIcon() {
       <circle cx="12" cy="12" r="4.2" />
       <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
     </svg>
-  );
-}
-
-/** Lime band of scrolling words that sits under the hero. */
-function WordBand() {
-  const half = [...band, ...band, ...band];
-  return (
-    <div aria-hidden className="marquee border-y-[1.5px] border-ink bg-accent py-3 sm:py-4" data-mask="false">
-      <div
-        className="marquee-track items-center"
-        style={{ "--marquee-duration": "45s", "--marquee-gap": "1.5rem" } as CSSProperties}
-      >
-        {[...half, ...half].map((w, i) => (
-          <span key={i} className="flex items-center gap-6">
-            <span className="display whitespace-nowrap text-5xl sm:text-7xl">{w}</span>
-            <Burst points={8} inner={0.5} className="h-7 w-7 text-ink sm:h-10 sm:w-10" />
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -161,14 +140,6 @@ export function Hero() {
         </div>
         <CutEdge from="plum" to="paper" />
       </ParallaxStage>
-
-      {/* Two rows moving in opposite directions, four images each */}
-      <div className="space-y-4 pb-14 pt-8 sm:pb-20 sm:pt-12" aria-label="Selected work preview">
-        <ImageMarquee items={marquee.rowOne} direction="left" duration={50} />
-        <ImageMarquee items={marquee.rowTwo} direction="right" duration={56} />
-      </div>
-
-      <WordBand />
     </>
   );
 }

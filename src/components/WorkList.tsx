@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { isOnSite, projectHref, projects, type Project } from "@/lib/content";
+import { displayName, isOnSite, projectHref, projects, site, type Project } from "@/lib/content";
 import { Heading } from "./Heading";
 import { Reveal } from "./Reveal";
 
@@ -8,14 +8,14 @@ const cuts = ["cut-a", "cut-b", "cut-c", "cut-d"];
 const backs = ["bg-accent", "bg-violet", "bg-tangerine", "bg-pink"];
 const tilts = ["group-hover:-rotate-1", "group-hover:rotate-1"];
 
-function Card({ p, i }: { p: Project; i: number }) {
+function Card({ p, i, wide }: { p: Project; i: number; wide: boolean }) {
   const external = !isOnSite(p);
   const className = "group block";
   const cut = cuts[i % cuts.length];
 
   const inner = (
     <>
-      <div className={`relative ${i === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
+      <div className={`relative ${wide ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
         {/* Coloured sheet behind the image. It slides out further on hover. */}
         <div
           aria-hidden
@@ -31,7 +31,7 @@ function Card({ p, i }: { p: Project; i: number }) {
                 alt={`${p.title} cover`}
                 fill
                 sizes={
-                  i === 0
+                  wide
                     ? "(min-width: 1280px) 1216px, 100vw"
                     : "(min-width: 768px) 600px, 100vw"
                 }
@@ -44,10 +44,15 @@ function Card({ p, i }: { p: Project; i: number }) {
 
       <div className="mt-7 flex items-start justify-between gap-6">
         <div>
-          <p className="label inline-block rounded-full bg-ink px-3 py-1 text-paper">
-            {String(i + 1).padStart(2, "0")} / {p.year}
+          <p className="flex flex-wrap gap-2">
+            <span className="label inline-block rounded-full bg-ink px-3 py-1 text-paper">
+              {String(i + 1).padStart(2, "0")} / {p.year}
+            </span>
+            {p.label && (
+              <span className="label inline-block rounded-full border border-ink/25 px-3 py-1">{p.label}</span>
+            )}
           </p>
-          <h3 className="display mt-3 text-5xl sm:text-6xl">{p.title}</h3>
+          <h3 className="display mt-3 text-5xl sm:text-6xl">{displayName(p.title)}</h3>
           <p className="mt-2 max-w-md text-muted">{p.summary}</p>
         </div>
         <span
@@ -107,20 +112,27 @@ export function WorkList() {
             className="mt-3 max-w-4xl text-[clamp(3.4rem,9vw,8rem)]"
           />
         </div>
-        <p
-          className="balloon bg-accent px-4 py-2 text-sm font-semibold"
+        <a
+          href={site.socials.find((s) => s.label === "Behance")?.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="balloon bg-accent px-4 py-2 text-sm font-semibold transition-transform hover:-rotate-2"
           data-tail="right"
         >
-          {String(projects.length).padStart(2, "0")} projects, more on Behance
-        </p>
+          {String(projects.length).padStart(2, "0")} projects here, more on Behance ↗
+        </a>
       </div>
 
       <ul className="grid gap-x-10 gap-y-20 md:grid-cols-2">
-        {projects.map((p, i) => (
-          <li key={p.slug} className={i === 0 ? "md:col-span-2" : ""}>
-            <Card p={p} i={i} />
-          </li>
-        ))}
+        {projects.map((p, i) => {
+          // With an odd number of projects the first one spans the row, so the rest pair up.
+          const wide = i === 0 && projects.length % 2 === 1;
+          return (
+            <li key={p.slug} className={wide ? "md:col-span-2" : ""}>
+              <Card p={p} i={i} wide={wide} />
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

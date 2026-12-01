@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { Reveal } from "@/components/Reveal";
 import { CaseStudyView } from "@/components/CaseStudyView";
+import { ShowcaseView } from "@/components/ShowcaseView";
 import {
   getAdjacentProjects,
   getProject,
@@ -100,6 +101,15 @@ async function CaseStudyBody({
   if (!project || !isOnSite(project)) notFound();
 
   const { next } = getAdjacentProjects(project.slug);
+
+  // Behance-style scroll: header, every board and animation, then more work.
+  if (project.showcase) {
+    const nextOther = next.slug === project.slug ? undefined : next;
+    const more = projects.filter(
+      (p) => isOnSite(p) && p.slug !== project.slug && p.slug !== nextOther?.slug,
+    );
+    return <ShowcaseView project={project} showcase={project.showcase} next={nextOther} more={more} />;
+  }
 
   // Projects with a full `study` get the rich case study layout.
   if (project.study) {

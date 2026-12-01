@@ -414,3 +414,26 @@ body {
     transition: none;
   }
 }
+
+/* ---------- Reading progress on case study pages ---------- */
+.read-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: read-grow linear both;
+  animation-timeline: scroll(root);
+}
+@keyframes read-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .read-progress {
+    display: none;
+  }
+}
